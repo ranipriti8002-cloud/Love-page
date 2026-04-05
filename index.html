@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Test ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-family: 'Georgia', serif;
+  background: linear-gradient(45deg, #ff4d6d, #ff99ac);
+  overflow: hidden;
+}
+
+h1 {
+  margin-top: 100px;
+  font-size: 50px;
+  color: white;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 10px black;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 22px;
+  margin: 20px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#yes {
+  background: #00e676;
+  color: white;
+}
+
+#yes:hover {
+  transform: scale(1.2);
+}
+
+#no {
+  background: #ff1744;
+  color: white;
+  position: absolute;
+}
+
+.heart {
+  position: absolute;
+  color: red;
+  font-size: 20px;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-800px); opacity: 0; }
+}
+</style>
+
+</head>
+
+<body>
+
+<h1><b>Do You Truly Love Me? ❤️</b></h1>
+
+<button id="yes" onclick="yesClick()">Yes ❤️</button>
+<button id="no" onclick="startRun()">No 😜</button>
+
+<script>
+let running = false;
+
+// 5 second baad auto run start
+setTimeout(() => {
+  startRun();
+}, 5000);
+
+function yesClick() {
+  document.body.innerHTML = `
+    <h1><b>I knew it 😍</b></h1>
+    <h2 style="color:white; font-weight:bold;">
+    I know you love me a lot ❤️
+    </h2>
+  `;
+}
+
+// No click hone par bhi run start
+function startRun() {
+  if (!running) {
+    running = true;
+    runAway();
+  }
+}
+
+// Continuous movement
+function runAway() {
+  if (!running) return;
+
+  let btn = document.getElementById("no");
+  let x = Math.random() * (window.innerWidth - 100);
+  let y = Math.random() * (window.innerHeight - 50);
+
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+
+  // Har 500ms me position change
+  setTimeout(runAway, 500);
+}
+
+// floating hearts
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.top = "100%";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}, 300);
+</script>
+
+</body>
+</html>
